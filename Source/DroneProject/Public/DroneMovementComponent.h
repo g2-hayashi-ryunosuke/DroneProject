@@ -25,6 +25,12 @@ class DRONEPROJECT_API UDroneMovementComponent : public UFloatingPawnMovement
 		*/
 		void MoveToTarget(AActor* TargetActor,const float& DeltaTime, const float& MinimumKeepDistance);
 
+		/**
+		* 現在の速度を取得する
+		* 
+		*/
+		UFUNCTION(BlueprintPure)
+		const float GetCurrentSpeed() { return CurrentSpeed; }
 private:
 	const float BreakingSafeFactor = 1.2f;
 };

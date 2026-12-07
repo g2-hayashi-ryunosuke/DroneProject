@@ -10,17 +10,23 @@
 void UDroneMovementComponent::MoveToTarget(AActor* TargetActor,const float& DeltaTime,const float& MinimumKeepDistance)
 {
 	const FVector CurrentLocation = UpdatedComponent->GetComponentLocation();
+	const FRotator CurrentRotation = UpdatedComponent->GetComponentRotation();
 	const FVector TargetLocation = TargetActor->GetActorLocation();
+	const FRotator TargetRotation = UKismetMathLibrary::FindLookAtRotation(CurrentLocation, TargetLocation);
 
+	//回転させるのはヨー角だけ
+	const FRotator DeltaRotation = FRotator(CurrentRotation.Pitch, TargetRotation.Yaw, CurrentRotation.Roll);
+
+	FHitResult HitResult;
 	const float CurrentDistance = FVector::Distance(CurrentLocation, TargetLocation);
-	float BreakingDistance = 0.0f;
+	float BrakingDistance = 0.0f;
 	if (Deceleration > 0.0f) {
-		BreakingDistance = (CurrentSpeed / Deceleration) * BreakingSafeFactor;
+		BrakingDistance = (CurrentSpeed / Deceleration) * BreakingSafeFactor;
 
 	}
-	const float BrakeStartDistance = MinimumKeepDistance + BreakingDistance;
+	const float BrakeStartDistance = MinimumKeepDistance + BrakingDistance;
 
-	float TargetSpeed = (CurrentDistance > BrakeStartDistance) ? MaxSpeed : 0.0f;
+	float TargetSpeed = (CurrentDistance < BrakeStartDistance) ?   0.0f: MaxSpeed;
 
 	float Rate = (TargetSpeed > CurrentSpeed) ? Acceleration : Deceleration;
 
@@ -31,11 +37,9 @@ void UDroneMovementComponent::MoveToTarget(AActor* TargetActor,const float& Delt
 	}
 
 
-	const FRotator CurrentRotation = UpdatedComponent->GetComponentRotation();
-	const FRotator TargetRotation =  UKismetMathLibrary::FindLookAtRotation(CurrentLocation,TargetLocation);
-	//回転させるのはヨー角だけ
-	const FRotator DeltaRotation = FRotator(CurrentRotation.Pitch,TargetRotation.Yaw,CurrentRotation.Roll);
-	FHitResult HitResult;
+	
+
+	
     Velocity = DeltaRotation.Vector() * CurrentSpeed;
 	const FVector DeltaLocation = Velocity * DeltaTime;
 	SafeMoveUpdatedComponent(DeltaLocation,DeltaRotation,true,HitResult);

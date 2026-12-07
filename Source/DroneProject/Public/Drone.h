@@ -38,7 +38,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Drone")
 	float Frequency;
 
-	UPROPERTY(EditAnywahere, Category = "Drone")
+	UPROPERTY(EditAnywhere, Category = "Drone")
 	float MaxInclination;
 
 
@@ -57,10 +57,13 @@ public:
 	/**
 	* ホバリングの上下移動
 	*/
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION(BluePrintPure)
 	float GetHoveringHeight(const float& DeltaTime);
 
-	UFUNCTION(BlueprintCallable)
+	/**
+	* 移動中の傾き
+	*/
+	UFUNCTION(BlueprintPure)
 	float GetInclination(float DeltaTime);
 private:
 	float time;

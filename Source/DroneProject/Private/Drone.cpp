@@ -44,4 +44,8 @@ float ADrone::GetHoveringHeight(const float& DeltaTime) {
 }
 
 
+float ADrone::GetInclination(float DealtaTime) {
+	float FowardVector = FVector::DotProduct(DroneMovementComponent->Velocity, GetActorForwardVector()) > 0 ? -1 : 1;
+	return FowardVector * FMath::Lerp(0, MaxInclination, DroneMovementComponent->CurrentSpeed / DroneMovementComponent->MaxSpeed);
+}
 
