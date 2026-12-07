@@ -2,6 +2,7 @@
 
 
 #include "Drone.h"
+#include "Kismet/KismetSystemLibrary.h"
 
 // Sets default values
 ADrone::ADrone()
@@ -14,9 +15,9 @@ ADrone::ADrone()
 
 	RootComponent = DefaultSceneRoot;
 
-	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMeshComponent"));
+	SkeltalMeshComponent = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("SkeltalMeshComponent"));
 
-	StaticMeshComponent->SetupAttachment(RootComponent);
+	SkeltalMeshComponent->SetupAttachment(RootComponent);
 
 	DroneMovementComponent = CreateDefaultSubobject<UDroneMovementComponent>(TEXT("DroneMovementComponent"));
 	DroneMovementComponent->UpdatedComponent = RootComponent;
@@ -32,7 +33,9 @@ void ADrone::BeginPlay()
 // Called every frame
 void ADrone::Tick(float DeltaTime)
 {
-	DroneMovementComponent->MoveToTarget(Target, DeltaTime, AttackDistance);
+	if (Target != nullptr) {
+		DroneMovementComponent->MoveToTarget(Target, DeltaTime, AttackDistance);
+	}
 	Super::Tick(DeltaTime);
 
 }
@@ -47,5 +50,33 @@ float ADrone::GetHoveringHeight(const float& DeltaTime) {
 float ADrone::GetInclination(float DealtaTime) {
 	float FowardVector = FVector::DotProduct(DroneMovementComponent->Velocity, GetActorForwardVector()) > 0 ? -1 : 1;
 	return FowardVector * FMath::Lerp(0, MaxInclination, DroneMovementComponent->CurrentSpeed / DroneMovementComponent->MaxSpeed);
+}
+
+AActor* ADrone::SearchEnemy() {
+	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes;
+	ObjectTypes.Add(UEngineTypes::ConvertToObjectType(ECC_Pawn));
+	TArray<AActor*> ActorsToIgnore;
+	ActorsToIgnore.Add(this);
+
+	TArray<class AActor*> OutActors;
+
+	bool is_find = UKismetSystemLibrary::SphereOverlapActors(GetWorld(), GetActorLocation(), SearchRadius, ObjectTypes, EnemyClassFilter, ActorsToIgnore, OutActors);
+
+	if (!is_find || OutActors.Num()==0) {
+		return nullptr;
+	}
+
+	float MinimumDistance = FLT_MAX;
+	AActor* NearestEnemy = nullptr;
+	for (AActor* HitActor : OutActors)
+	{
+		float Distance = FVector::DistSquared(GetActorLocation(), HitActor->GetActorLocation());
+		if (Distance < MinimumDistance) {
+			MinimumDistance = Distance;
+			NearestEnemy = HitActor;
+		}
+	}
+	return NearestEnemy;
+
 }
 

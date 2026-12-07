@@ -21,7 +21,9 @@ public:
 	TObjectPtr<USceneComponent> DefaultSceneRoot;
 
 	UPROPERTY(VisibleAnywhere,BlueprintReadWrite)
-	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
+	TObjectPtr<USkeletalMeshComponent> SkeltalMeshComponent;
+
+
 
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
 	TObjectPtr<UDroneMovementComponent> DroneMovementComponent;
@@ -41,6 +43,13 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Drone")
 	float MaxInclination;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Drone Search")
+	TSubclassOf<AActor> EnemyClassFilter;
+
+	UPROPERTY(EditAnywhere, Category = "Drone Search")
+	float SearchRadius;
+
+
 
 	// Sets default values for this actor's properties
 	ADrone();
@@ -54,6 +63,14 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	UFUNCTION(BlueprintCallable)
+	void SetTarget(AActor* InTarget) {
+		Target = InTarget;
+	}
+
+	UFUNCTION(BlueprintPure)
+	float GetSearchRadius() { return SearchRadius; }
+
 	/**
 	* ホバリングの上下移動
 	*/
@@ -65,6 +82,9 @@ public:
 	*/
 	UFUNCTION(BlueprintPure)
 	float GetInclination(float DeltaTime);
+
+	UFUNCTION(BlueprintCallable)
+	AActor* SearchEnemy();
 private:
 	float time;
 
