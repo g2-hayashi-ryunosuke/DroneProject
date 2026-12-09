@@ -8,29 +8,29 @@
 #include "DroneMovementComponent.generated.h"
 
 /**
- * 
+ *
  */
-UCLASS(Blueprintable, ClassGroup=Movement, meta=(BlueprintSpawnableComponent))
+UCLASS(Blueprintable, ClassGroup = Movement, meta = (BlueprintSpawnableComponent))
 class DRONEPROJECT_API UDroneMovementComponent : public UFloatingPawnMovement
 {
 	GENERATED_BODY()
 
-	public:
-		UPROPERTY(VisibleAnywhere)
-		float CurrentSpeed;
+public:
+	UPROPERTY(VisibleAnywhere)
+	float CurrentSpeed;
 
-		UFUNCTION(BlueprintCallable)
-		/**
-		* 指定ターゲットを追跡する
-		*/
-		void MoveToTarget(AActor* TargetActor,const float& DeltaTime, const float& MinimumKeepDistance);
+	UFUNCTION(BlueprintCallable)
+	/**
+	* 指定ターゲットを追跡する
+	*/
+	void MoveToTarget(AActor* TargetActor, const float& DeltaTime, const float& MinimumKeepDistance);
 
-		/**
-		* 現在の速度を取得する
-		* 
-		*/
-		UFUNCTION(BlueprintPure)
-		const float GetCurrentSpeed() { return CurrentSpeed; }
+	/**
+	* 現在の速度を取得する
+	*
+	*/
+	UFUNCTION(BlueprintPure)
+	const float GetCurrentSpeed() { return CurrentSpeed; }
 private:
 	const float BreakingSafeFactor = 1.2f;
 };

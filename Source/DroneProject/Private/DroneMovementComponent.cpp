@@ -7,7 +7,7 @@
 #include "Kismet/KismetMathLibrary.h"
 
 
-void UDroneMovementComponent::MoveToTarget(AActor* TargetActor,const float& DeltaTime,const float& MinimumKeepDistance)
+void UDroneMovementComponent::MoveToTarget(AActor* TargetActor, const float& DeltaTime, const float& MinimumKeepDistance)
 {
 	const FVector CurrentLocation = UpdatedComponent->GetComponentLocation();
 	const FRotator CurrentRotation = UpdatedComponent->GetComponentRotation();
@@ -26,7 +26,7 @@ void UDroneMovementComponent::MoveToTarget(AActor* TargetActor,const float& Delt
 	}
 	const float BrakeStartDistance = MinimumKeepDistance + BrakingDistance;
 
-	float TargetSpeed = (CurrentDistance < BrakeStartDistance) ?   0.0f: MaxSpeed;
+	float TargetSpeed = (CurrentDistance < BrakeStartDistance) ? 0.0f : MaxSpeed;
 
 	float Rate = (TargetSpeed > CurrentSpeed) ? Acceleration : Deceleration;
 
@@ -37,16 +37,16 @@ void UDroneMovementComponent::MoveToTarget(AActor* TargetActor,const float& Delt
 	}
 
 
-	
 
-	
-    Velocity = DeltaRotation.Vector() * CurrentSpeed;
+
+
+	Velocity = DeltaRotation.Vector() * CurrentSpeed;
 	const FVector DeltaLocation = Velocity * DeltaTime;
-	SafeMoveUpdatedComponent(DeltaLocation,DeltaRotation,true,HitResult);
+	SafeMoveUpdatedComponent(DeltaLocation, DeltaRotation, true, HitResult);
 	if (HitResult.IsValidBlockingHit())
 	{
-		SlideAlongSurface(DeltaLocation,DeltaTime,HitResult.Normal,HitResult,true);
+		SlideAlongSurface(DeltaLocation, DeltaTime, HitResult.Normal, HitResult, true);
 	}
-	
-	
+
+
 }

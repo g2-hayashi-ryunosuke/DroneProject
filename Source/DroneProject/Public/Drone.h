@@ -14,18 +14,18 @@ UCLASS()
 class DRONEPROJECT_API ADrone : public APawn
 {
 	GENERATED_BODY()
-	
+
 public:
 
-	UPROPERTY(Transient,BlueprintReadOnly)
+	UPROPERTY(Transient, BlueprintReadOnly)
 	TObjectPtr<USceneComponent> DefaultSceneRoot;
 
-	UPROPERTY(VisibleAnywhere,BlueprintReadWrite)
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	TObjectPtr<USkeletalMeshComponent> SkeltalMeshComponent;
 
 
 
-	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	TObjectPtr<UDroneMovementComponent> DroneMovementComponent;
 
 	UPROPERTY(EditAnywhere, Category = "Drone")
@@ -59,12 +59,13 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-public:	
+public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
 	UFUNCTION(BlueprintCallable)
-	void SetTarget(AActor* InTarget) {
+	void SetTarget(AActor* InTarget)
+	{
 		Target = InTarget;
 	}
 
