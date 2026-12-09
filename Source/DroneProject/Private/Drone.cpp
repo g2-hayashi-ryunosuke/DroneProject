@@ -33,9 +33,9 @@ void ADrone::BeginPlay()
 // Called every frame
 void ADrone::Tick(float DeltaTime)
 {
-	if (Target != nullptr)
+	if (MoveTarget != nullptr)
 	{
-		DroneMovementComponent->MoveToTarget(Target, DeltaTime, AttackDistance);
+		DroneMovementComponent->MoveToTarget(MoveTarget, DeltaTime, AttackRange);
 	}
 	Super::Tick(DeltaTime);
 
@@ -63,24 +63,35 @@ AActor* ADrone::SearchEnemy()
 	ActorsToIgnore.Add(this);
 
 	TArray<class AActor*> OutActors;
-
 	bool is_find = UKismetSystemLibrary::SphereOverlapActors(GetWorld(), GetActorLocation(), SearchRadius, ObjectTypes, EnemyClassFilter, ActorsToIgnore, OutActors);
-
-	if (!is_find || OutActors.Num() == 0) {
+	if (!is_find || OutActors.Num() == 0)
+	{
 		return nullptr;
 	}
-
 	float MinimumDistance = FLT_MAX;
 	AActor* NearestEnemy = nullptr;
 	for (AActor* HitActor : OutActors)
 	{
 		float Distance = FVector::DistSquared(GetActorLocation(), HitActor->GetActorLocation());
-		if (Distance < MinimumDistance) {
+		if (Distance < MinimumDistance)
+		{
 			MinimumDistance = Distance;
 			NearestEnemy = HitActor;
 		}
 	}
+
 	return NearestEnemy;
 
+}
+
+float ADrone::GetDistanceToTarget()
+{
+	if (MoveTarget == nullptr)
+	{
+		return 0.0f;
+	}
+	FVector CurrentLocation = GetActorLocation();
+	FVector TargetLocation = MoveTarget->GetActorLocation();
+	return FVector::Distance(CurrentLocation, TargetLocation);
 }
 

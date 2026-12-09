@@ -29,10 +29,13 @@ public:
 	TObjectPtr<UDroneMovementComponent> DroneMovementComponent;
 
 	UPROPERTY(EditAnywhere, Category = "Drone")
-	TObjectPtr<AActor> Target;
+	TObjectPtr<AActor> MoveTarget;
 
-	UPROPERTY(EditAnywhere, Category = "Drone")
-	float AttackDistance;
+	UPROPERTY(EditAnywhere, Category = "Drone Attack")
+	float AttackRange;
+
+	UPROPERTY(EditAnywhere, Category = "Drone Attack")
+	float MissleRange;
 
 	UPROPERTY(EditAnywhere, Category = "Drone")
 	float HoveringDistance;
@@ -66,11 +69,20 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void SetTarget(AActor* InTarget)
 	{
-		Target = InTarget;
+		MoveTarget = InTarget;
 	}
 
 	UFUNCTION(BlueprintPure)
-	float GetSearchRadius() { return SearchRadius; }
+	float GetSearchRadius() const { return SearchRadius; }
+
+	UFUNCTION(BlueprintPure)
+	float GetAttackRange() const { return AttackRange; }
+
+	UFUNCTION(BlueprintPure)
+	float GetMissileRange() const { return MissleRange; }
+
+	UFUNCTION(BlueprintPure)
+	AActor* GetMoveTarget() const { return MoveTarget; }
 
 	/**
 	* ホバリングの上下移動
@@ -84,10 +96,20 @@ public:
 	UFUNCTION(BlueprintPure)
 	float GetInclination(float DeltaTime);
 
+	/**
+	* 周囲の敵を索敵
+	*/
 	UFUNCTION(BlueprintCallable)
 	AActor* SearchEnemy();
+
+	/**
+	* ターゲットとの距離を取得
+	*/
+	UFUNCTION(BlueprintPure)
+	float GetDistanceToTarget();
+
+
 private:
 	float time;
-
 };
 
