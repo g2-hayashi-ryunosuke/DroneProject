@@ -35,7 +35,7 @@ void ADrone::Tick(float DeltaTime)
 {
 	if (MoveTarget != nullptr)
 	{
-		DroneMovementComponent->MoveToTarget(MoveTarget, DeltaTime, AttackRange);
+		DroneMovementComponent->MoveToTarget(MoveTarget, DeltaTime, MinimumKeepDistance);
 	}
 	Super::Tick(DeltaTime);
 

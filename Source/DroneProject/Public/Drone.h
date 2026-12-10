@@ -31,11 +31,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Drone")
 	TObjectPtr<AActor> MoveTarget;
 
-	UPROPERTY(EditAnywhere, Category = "Drone Attack")
-	float AttackRange;
+	UPROPERTY(BlueprintReadOnly, Category = "Drone")
+	float MinimumKeepDistance;
 
-	UPROPERTY(EditAnywhere, Category = "Drone Attack")
-	float MissleRange;
+
 
 	UPROPERTY(EditAnywhere, Category = "Drone")
 	float HoveringDistance;
@@ -67,19 +66,25 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	UFUNCTION(BlueprintCallable)
-	void SetTarget(AActor* InTarget)
+	void SetTarget(AActor* InTarget = nullptr)
 	{
 		MoveTarget = InTarget;
 	}
+
 
 	UFUNCTION(BlueprintPure)
 	float GetSearchRadius() const { return SearchRadius; }
 
 	UFUNCTION(BlueprintPure)
-	float GetAttackRange() const { return AttackRange; }
+	float GetMinimumKeepDistance() const { return MinimumKeepDistance; }
 
-	UFUNCTION(BlueprintPure)
-	float GetMissileRange() const { return MissleRange; }
+	UFUNCTION(BlueprintCallable)
+	void SetMinimumKeepDistance(float inMinimumKeepDistance = 0.0f)
+	{
+		MinimumKeepDistance = inMinimumKeepDistance;
+	}
+
+
 
 	UFUNCTION(BlueprintPure)
 	AActor* GetMoveTarget() const { return MoveTarget; }
