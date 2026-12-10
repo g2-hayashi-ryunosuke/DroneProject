@@ -15,32 +15,44 @@ void UDroneMovementComponent::MoveToTarget(AActor* TargetActor, const float& Del
 	const FRotator TargetRotation = UKismetMathLibrary::FindLookAtRotation(CurrentLocation, TargetLocation);
 
 	//回転させるのはヨー角だけ
-	const FRotator DeltaRotation = FRotator(CurrentRotation.Pitch, TargetRotation.Yaw, CurrentRotation.Roll);
+	const FRotator YawRotation = FRotator(CurrentRotation.Pitch, TargetRotation.Yaw, CurrentRotation.Roll);
+
+	const FRotator DeltaRotation = FMath::RInterpConstantTo(CurrentRotation, YawRotation, DeltaTime, RotateSpeed);
 
 	FHitResult HitResult;
-	const float CurrentDistance = FVector::Distance(CurrentLocation, TargetLocation);
+	const float CurrentDistance = FVector::Dist2D(CurrentLocation, TargetLocation);
 	float BrakingDistance = 0.0f;
-	if (Deceleration > 0.0f) {
+	if (Deceleration > 0.0f)
+	{
 		BrakingDistance = (CurrentSpeed / Deceleration) * BreakingSafeFactor;
 
 	}
-	const float BrakeStartDistance = MinimumKeepDistance + BrakingDistance;
 
-	float TargetSpeed = (CurrentDistance < BrakeStartDistance) ? 0.0f : MaxSpeed;
 
-	float Rate = (TargetSpeed > CurrentSpeed) ? Acceleration : Deceleration;
+	if (CurrentDistance > MinimumKeepDistance + BrakingDistance)
+	{
+		UE_LOG(LogTemp, Log, TEXT("Accel:%f,CurrentSpeed:%f"), Acceleration, CurrentSpeed);
+		CurrentSpeed = FMath::FInterpConstantTo(CurrentSpeed, MaxSpeed, DeltaTime, Acceleration);
+	}
+	else
+	{
+		UE_LOG(LogTemp, Log, TEXT("Decel:%f,CurrentSpeed:%f"), Deceleration, CurrentSpeed);
+		CurrentSpeed = FMath::FInterpTo(CurrentSpeed, 0.0f, DeltaTime, Deceleration);
+	}
 
-	CurrentSpeed = FMath::FInterpTo(CurrentSpeed, TargetSpeed, DeltaTime, Rate);
-
-	if (FMath::IsNearlyZero(CurrentSpeed, 0.1f)) {
+	if (FMath::IsNearlyZero(CurrentSpeed, 0.1f))
+	{
 		CurrentSpeed = 0;
 	}
 
+	const FVector ForwardVector = DeltaRotation.Vector().GetSafeNormal2D();
+	const FVector TargetVector = (TargetLocation - CurrentLocation).GetSafeNormal2D();
+
+	const float FacingFactor = FMath::Clamp(FVector::DotProduct(ForwardVector, TargetVector), 0.0f, 1.0f);
 
 
 
-
-	Velocity = DeltaRotation.Vector() * CurrentSpeed;
+	Velocity = DeltaRotation.Vector() * (CurrentSpeed * FacingFactor);
 	const FVector DeltaLocation = Velocity * DeltaTime;
 	SafeMoveUpdatedComponent(DeltaLocation, DeltaRotation, true, HitResult);
 	if (HitResult.IsValidBlockingHit())

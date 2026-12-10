@@ -16,8 +16,11 @@ class DRONEPROJECT_API UDroneMovementComponent : public UFloatingPawnMovement
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(VisibleAnywhere)
-	float CurrentSpeed;
+	UPROPERTY(VisibleAnywhere, Category = "Drone Movement")
+	float CurrentSpeed = 0.0f;
+
+	UPROPERTY(EditAnywhere, Category = "Drone Movement")
+	float RotateSpeed = 5.0f;
 
 	UFUNCTION(BlueprintCallable)
 	/**
@@ -32,5 +35,5 @@ public:
 	UFUNCTION(BlueprintPure)
 	const float GetCurrentSpeed() { return CurrentSpeed; }
 private:
-	const float BreakingSafeFactor = 1.2f;
+	const float BreakingSafeFactor = 1.5f;
 };
