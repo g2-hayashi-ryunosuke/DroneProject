@@ -10,12 +10,16 @@ AMissile::AMissile()
 	PrimaryActorTick.bCanEverTick = true;
 
 
-	DefaultSceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SceneComponent"));
+	SphereComponent = CreateDefaultSubobject<USphereComponent>(TEXT("Sphere"));
+	SphereComponent->InitSphereRadius(5.0f);
 
-	RootComponent = DefaultSceneRoot;
+	SphereComponent->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+	SphereComponent->SetNotifyRigidBodyCollision(true);
+	RootComponent = SphereComponent;
 
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMeshComponent"));
-
+	StaticMeshComponent->SetRelativeRotation(FRotator(90.0f, 0.0f, 0.0f));
+	StaticMeshComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	StaticMeshComponent->SetupAttachment(RootComponent);
 
 	MissileMovementComponent = CreateDefaultSubobject<UMissileMovementComponent>(TEXT("MissileMovementComponent"));

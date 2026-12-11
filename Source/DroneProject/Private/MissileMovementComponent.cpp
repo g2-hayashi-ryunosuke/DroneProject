@@ -23,9 +23,7 @@ FVector UMissileMovementComponent::ComputeHomingAcceleration(const FVector& InVe
 
 	const FVector RelativeVelocity = TargetComponent->GetComponentVelocity() - InVelocity;
 	const float TargetDistance = FMath::Sqrt(SquaredTargetDistance);
-	//const FVector RelativeLocationNormalize = RelativeLocation / TargetDistance;
 
-	//接近速度これが０以下＝遠ざかっている
 	const float ClosingVelocity = -FVector::DotProduct(RelativeLocation, RelativeVelocity) / TargetDistance;
 	const float EffectiveClosingVelocity = FMath::Max(ClosingVelocity, InVelocity.Size() * 0.5f);
 
@@ -43,6 +41,10 @@ FVector UMissileMovementComponent::ComputeHomingAcceleration(const FVector& InVe
 
 void UMissileMovementComponent::PitchOver(float DeltaTime)
 {
+	if (!UpdatedComponent || !HomingTargetComponent.IsValid())
+	{
+		return;
+	}
 	const USceneComponent* TargetComponent = HomingTargetComponent.Get();
 	const FVector TargetDirection = TargetComponent->GetComponentLocation() - UpdatedComponent->GetComponentLocation();
 	const FVector CurrentDirection = Velocity.GetSafeNormal();

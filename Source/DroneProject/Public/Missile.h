@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "MissileMovementComponent.h"
+#include "Components/SphereComponent.h"
 #include "Missile.generated.h"
 
 UCLASS()
@@ -13,8 +14,8 @@ class DRONEPROJECT_API AMissile : public AActor
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(Transient, BlueprintReadOnly)
-	TObjectPtr<USceneComponent> DefaultSceneRoot;
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
+	TObjectPtr<USphereComponent> SphereComponent;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
