@@ -93,7 +93,7 @@ public:
 	* ホバリングの上下移動
 	*/
 	UFUNCTION(BluePrintPure)
-	float GetHoveringHeight(const float& DeltaTime);
+	float GetHoveringHeight(const float DeltaTime);
 
 	/**
 	* 移動中の傾き

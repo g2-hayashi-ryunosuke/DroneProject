@@ -41,7 +41,7 @@ void ADrone::Tick(float DeltaTime)
 
 }
 
-float ADrone::GetHoveringHeight(const float& DeltaTime)
+float ADrone::GetHoveringHeight(const float DeltaTime)
 {
 	time += DeltaTime;
 	float delta = FMath::Sin(time * Frequency);

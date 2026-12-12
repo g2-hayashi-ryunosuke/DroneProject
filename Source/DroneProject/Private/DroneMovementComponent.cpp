@@ -7,7 +7,7 @@
 #include "Kismet/KismetMathLibrary.h"
 
 
-void UDroneMovementComponent::MoveToTarget(AActor* TargetActor, const float& DeltaTime, const float& MinimumKeepDistance)
+void UDroneMovementComponent::MoveToTarget(AActor* TargetActor, const float DeltaTime, const float MinimumKeepDistance)
 {
 	const FVector CurrentLocation = UpdatedComponent->GetComponentLocation();
 	const FRotator CurrentRotation = UpdatedComponent->GetComponentRotation();

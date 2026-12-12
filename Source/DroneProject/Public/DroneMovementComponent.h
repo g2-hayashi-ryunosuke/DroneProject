@@ -26,7 +26,7 @@ public:
 	/**
 	* 指定ターゲットを追跡する
 	*/
-	void MoveToTarget(AActor* TargetActor, const float& DeltaTime, const float& MinimumKeepDistance);
+	void MoveToTarget(AActor* TargetActor, const float DeltaTime, const float MinimumKeepDistance);
 
 	/**
 	* 現在の速度を取得する
