@@ -41,10 +41,12 @@ FVector UMissileMovementComponent::ComputeHomingAcceleration(const FVector& InVe
 
 void UMissileMovementComponent::PitchOver(float DeltaTime)
 {
+	if (!HomingTargetComponent.IsValid() || !UpdatedComponent)
+	{
+		return;
+	}
 	const USceneComponent* TargetComponent = HomingTargetComponent.Get();
-	const FVector TargetLocation = TargetComponent->GetComponentLocation();
-	const FVector CurrentLocation = UpdatedComponent->GetComponentLocation();
-	const FVector TargetDirection = TargetComponent->GetComponentLocation() - UpdatedComponent->GetComponentLocation();
+	const FVector TargetDirection = (TargetComponent->GetComponentLocation() - UpdatedComponent->GetComponentLocation()).GetSafeNormal();
 	const FVector CurrentDirection = Velocity.GetSafeNormal();
 	const FVector NewDirection = FMath::VInterpNormalRotationTo(CurrentDirection, TargetDirection, DeltaTime, PithOverRateDegree);
 	Velocity = NewDirection * Velocity.Size();
